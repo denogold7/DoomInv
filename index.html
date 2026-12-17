@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tienes una misión, mi amor</title>
+<meta name="claude:search" content="Invitación animada al cine con estilo de convocatoria secreta. Se toca un sello para abrirla, aparecen los detalles de la cita y se puede aceptar.">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#061a17;--glow:#0f5c46;--em:#5cf2b0;--ink:#f3f1e6;--gold:#e9c46a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0;background:var(--bg)}
+body{color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;text-align:center;overflow-x:hidden;background:radial-gradient(circle at 50% 35%,var(--glow),var(--bg) 70%)}
+main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+h1{font:800 clamp(1.7rem,8vw,2.6rem)/1.15 Unbounded,system-ui,sans-serif;margin:0 0 16px}
+button{font:700 1rem Nunito,system-ui,sans-serif;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+#seal{width:210px;height:210px;border-radius:50%;border:0;background:none;color:var(--ink);position:relative;margin-top:32px}
+#seal i{position:absolute;inset:0;border:2px dashed var(--em);border-radius:50%;animation:spin 14s linear infinite}
+#seal i+i{inset:22px;border:2px solid var(--gold);border-top-color:transparent;animation:spin 3s linear infinite reverse}
+#seal span{position:absolute;inset:48px;border-radius:50%;display:grid;place-content:center;background:var(--em);color:var(--bg);animation:beat 1.6s ease-in-out infinite}
+#card{display:none;max-width:380px}
+.open #intro{display:none}.open #card{display:block}
+#card>*{opacity:0;animation:in .7s forwards;animation-delay:calc(var(--d)*.6s)}
+dl{margin:22px 0;padding:18px;border:1px solid var(--gold);border-radius:18px}
+dt{color:var(--gold);font-size:.85rem}dd{margin:0 0 10px;font:600 1.1rem Unbounded,system-ui,sans-serif}dd:last-child{margin:0}
+#yes{display:inline-block;text-decoration:none;font-weight:700;background:var(--em);color:var(--bg);border:0;border-radius:99px;padding:14px 34px}
+#done{color:var(--gold);font-weight:700;min-height:3em}
+.p{position:fixed;bottom:-30px;pointer-events:none;animation:up 3s ease-in forwards}
+.s{position:fixed;width:3px;height:3px;border-radius:50%;background:var(--ink);animation:tw 2.5s ease-in-out infinite alternate,drift 14s linear infinite}
+@keyframes drift{from{translate:0 0}to{translate:-40vw 100vh}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes beat{50%{transform:scale(1.08)}}
+@keyframes in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes up{to{transform:translateY(-110vh) rotate(40deg);opacity:0}}
+@keyframes tw{from{opacity:.1}to{opacity:.8}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}.s{opacity:.5}}
+</style>
+</head>
+<body>
+<main>
+<section id="intro">
+<h1>Alerta máxima, mi amor 🚨</h1>
+<p>Tienes una convocatoria secreta.</p>
+<button id="seal"><i></i><i></i><span>Toca para<br>abrir</span></button>
+</section>
+<section id="card" aria-live="polite">
+<h1 style="--d:0">Se acerca el día del juicio</h1>
+<p style="--d:1">Y no pienso enfrentarlo sin ti. Tu misión, si decides aceptarla: ir al cine conmigo 🎬</p>
+<dl style="--d:2"><dt>Fecha</dt><dd>Sábado 19 de diciembre</dd><dt>Hora</dt><dd>4:30 p. m. 🍿</dd><dt>Punto de encuentro</dt><dd>Cine de Altaplaza Mall</dd></dl>
+<p style="--d:3"><svg viewBox="0 0 100 110" width="120" role="img" aria-label="Balde de palomitas sonriente" style="display:block;margin:0 auto 10px"><g fill="#fff1b8" style="animation:beat 1.6s ease-in-out infinite;transform-origin:50px 35px"><circle cx="28" cy="36" r="13"/><circle cx="43" cy="24" r="15"/><circle cx="62" cy="26" r="14"/><circle cx="73" cy="38" r="12"/><circle cx="51" cy="38" r="14"/></g><path d="M18 42H82L72 106H28Z" fill="#f3f1e6"/><path d="M28 42L35 106H43L40 42ZM60 42L57 106H65L72 42Z" fill="#e0524d"/><circle cx="50" cy="72" r="17" fill="#e9c46a"/><g fill="#061a17"><circle cx="44" cy="68" r="2.5"/><circle cx="56" cy="68" r="2.5"/></g><path d="M42 76Q50 84 58 76" fill="none" stroke="#061a17" stroke-width="2.5" stroke-linecap="round"/></svg>Puede que se acabe el mundo en la pantalla, pero yo feliz si estoy a tu lado.</p>
+<div style="--d:4"><a id="yes" href="https://wa.me/50764468253?text=%C2%A1Misi%C3%B3n%20aceptada!%20Me%20uno%20a%20tu%20equipo%20%F0%9F%92%9A" target="_blank" rel="noopener">Me uno a tu equipo 💚</a><p id="done"></p></div>
+</section>
+</main>
+<script>
+function add(c,t,css){const e=document.createElement('b');e.className=c;e.textContent=t;Object.assign(e.style,css);document.body.appendChild(e);return e}
+for(let i=0;i<120;i++)add('s','',{left:Math.random()*140+'%',top:Math.random()*200-100+'%',animationDelay:-Math.random()*3+'s,'+-Math.random()*20+'s',animationDuration:'2.5s,'+(10+Math.random()*12)+'s'});
+document.getElementById('seal').onclick=()=>document.body.classList.add('open');
+document.getElementById('yes').onclick=()=>{
+for(let i=0;i<30;i++){const h=add('p',['💚','✨','🍿'][i%3],{left:Math.random()*95+'%',fontSize:18+Math.random()*20+'px',animationDelay:Math.random()+'s'});setTimeout(()=>h.remove(),4500)}
+document.getElementById('done').textContent='¡Misión aceptada! Envía el mensaje en WhatsApp 😘'};
+</script>
+</body>
+</html>
